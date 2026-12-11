@@ -1,105 +1,69 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#080b12"><title>Live Chart by DaffaFX</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/klinecharts@9.8.12/dist/umd/klinecharts.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d17">
+<title>DaffaFX — XAUUSD Live Chart</title>
 <style>
-:root{--bg:#080b12;--panel:#0d121c;--panel2:#101725;--line:#1c2636;--muted:#77849a;--text:#e8edf6;--blue:#668cff;--cyan:#45d6d0;--green:#20c997;--red:#ff647c;--gold:#d9b56d}
-*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;overflow:hidden}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}.app{height:100dvh;display:grid;grid-template-rows:58px 42px minmax(0,1fr) 25px;grid-template-columns:52px minmax(0,1fr) 310px;gap:0}
-.top{grid-column:1/4;display:flex;align-items:center;gap:16px;padding:0 16px;border-bottom:1px solid var(--line);background:#090d15;z-index:5}.brand{display:flex;align-items:center;gap:10px;min-width:205px}.logo{width:35px;height:35px}.brandname{font-weight:800;letter-spacing:.3px;font-size:15px}.brandname span{display:block;font-size:9px;letter-spacing:2.1px;color:#8793a8;font-weight:600;margin-top:2px}.symbol{display:flex;align-items:center;gap:9px;padding:7px 12px;background:#111a28;border:1px solid #202c40;border-radius:7px;font-weight:700}.symbol small{color:var(--muted);font-weight:500}.price{font:500 16px 'DM Mono';color:var(--green)}.change{font:11px 'DM Mono';color:var(--green)}.topright{margin-left:auto;display:flex;align-items:center;gap:12px}.feed{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px}.dot{width:7px;height:7px;border-radius:50%;background:#e3a94e;box-shadow:0 0 10px #e3a94e66}.btn{padding:8px 11px;border:1px solid var(--line);border-radius:6px;font-size:11px;background:#111824}.btn.primary{background:#365ee8;border-color:#456df3}.toolbar{grid-column:1/4;display:flex;align-items:center;gap:5px;padding:0 12px;border-bottom:1px solid var(--line);background:#0b1019;overflow:auto;white-space:nowrap}.toolgroup{display:flex;gap:3px;align-items:center;padding-right:9px;margin-right:4px;border-right:1px solid var(--line)}.tool{font-size:11px;color:#a9b4c6;padding:7px 9px;border-radius:5px}.tool:hover,.tool.active{background:#1a2940;color:#fff}.tool.active{box-shadow:inset 0 -2px var(--blue)}.lefttools{grid-row:3;grid-column:1;background:#0b1019;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:8px 0;gap:5px}.ico{width:36px;height:36px;border-radius:7px;color:#9aa7bb;display:grid;place-items:center;font-size:17px}.ico:hover,.ico.active{background:#19263a;color:#83a3ff}.workspace{grid-row:3;grid-column:2;min-width:0;display:flex;flex-direction:column;background:#080c13;position:relative}.charthead{height:44px;display:flex;align-items:center;gap:14px;padding:0 14px;border-bottom:1px solid #182231;flex-shrink:0}.charttitle{font-size:12px;font-weight:700}.chartmeta{font-size:10px;color:var(--muted)}.tf{font-size:11px;padding:5px 7px;border-radius:4px;color:#93a0b5}.tf.active{background:#1b2a42;color:#a8beff}.chartwrap{flex:1;min-height:0;position:relative}.chart{width:100%;height:100%}.chartwatermark{position:absolute;left:18px;bottom:15px;pointer-events:none;color:#29364a;font-weight:800;font-size:19px;letter-spacing:1px;opacity:.55}.chartwatermark small{display:block;font-size:8px;letter-spacing:2px;margin-top:3px}.chartstatus{position:absolute;top:12px;left:14px;z-index:2;display:flex;gap:12px;font:10px 'DM Mono';color:#91a0b6;pointer-events:none}.right{grid-row:3;grid-column:3;background:#0c111a;border-left:1px solid var(--line);display:flex;flex-direction:column;min-width:0;overflow:hidden}.tabs{display:flex;border-bottom:1px solid var(--line)}.tab{flex:1;padding:13px 5px;text-align:center;font-size:11px;color:var(--muted);border-bottom:2px solid transparent}.tab.active{color:#dce6fa;border-color:var(--blue)}.rightcontent{padding:13px;overflow:auto;min-height:0}.sectiontitle{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:#8b98ad;font-weight:700;margin:4px 0 12px}.aihero{padding:13px;border:1px solid #263957;border-radius:9px;background:linear-gradient(145deg,#14233b,#101725 65%);margin-bottom:14px}.aihead{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}.aiicon{width:25px;height:25px;border-radius:7px;background:#294c8b;display:grid;place-items:center;color:#b9ceff}.aistatus{font-size:9px;color:#68d8bb;margin-left:auto}.aidesc{font-size:10px;color:#a4b1c5;line-height:1.6;margin:10px 0}.analyze{width:100%;padding:9px;background:#355ee7;border-radius:6px;font-size:11px;font-weight:700}.biasrow{display:flex;gap:8px;margin:12px 0}.bias{flex:1;padding:10px;background:#111a27;border:1px solid var(--line);border-radius:7px}.bias small{display:block;color:var(--muted);font-size:9px;margin-bottom:5px}.bias b{font:600 14px 'DM Mono'}.levels{display:grid;grid-template-columns:1fr 1fr;gap:7px}.level{background:#101722;border:1px solid #1d2939;border-radius:6px;padding:9px}.level span{display:block;color:var(--muted);font-size:9px;margin-bottom:5px}.level b{font:12px 'DM Mono'}.chatbox{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.chatlog{font-size:10px;line-height:1.6;color:#aebbd0;min-height:65px;max-height:180px;overflow:auto}.chatinput{display:flex;gap:6px;margin-top:9px}.chatinput input{min-width:0;flex:1;background:#111a27;border:1px solid #263247;border-radius:6px;padding:9px;font-size:10px;outline:none}.send{background:#3158d7;border-radius:6px;padding:0 12px}.watchrow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #1b2533;font-size:11px}.watchrow small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.watchrow b{font:11px 'DM Mono'}.bottom{grid-column:1/4;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-top:1px solid var(--line);background:#090d15;color:#738198;font-size:9px;letter-spacing:.6px}.bottom strong{color:#dce4f3;letter-spacing:1.5px}.notice{color:#d6aa5c}.mobilemenu{display:none}.paneltoggle{font-size:10px;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:#111824;color:#b8c5d9}.app.panel-hidden{grid-template-columns:52px minmax(0,1fr) 0}.app.panel-hidden .right{display:none}.app.panel-hidden .top{grid-column:1/4}.app.panel-hidden .toolbar{grid-column:1/4}.app.panel-hidden .bottom{grid-column:1/4}.pricebox{display:flex;gap:7px;align-items:center;margin-left:auto;font:10px 'DM Mono';color:#aab7cb}.pricebox b{color:#e8edf6;font-weight:500}.candleclock{color:#d7b56d}.mappingtools{display:grid;grid-template-columns:1fr 1fr;gap:7px}.maptool{display:flex;align-items:center;justify-content:space-between;padding:10px;background:#101722;border:1px solid #1d2939;border-radius:6px;font-size:10px;color:#b9c6d9}.maptool input{accent-color:#668cff}.smallnote{font-size:9px;color:var(--muted);line-height:1.5;margin:10px 0}.indicatorbar{display:flex;gap:5px;flex-wrap:wrap;padding:8px 12px;border-bottom:1px solid var(--line);background:#0b1019}.indicatorbar button{padding:6px 9px;border:1px solid #25334a;border-radius:5px;font-size:10px;color:#b9c6d9}.indicatorbar button:hover{background:#1a2940}
-@media(max-width:950px){.app{grid-template-columns:44px minmax(0,1fr) 275px}.brand{min-width:175px}.top{gap:9px;padding:0 10px}.rightcontent{padding:10px}}
-@media(max-width:700px){.app.panel-hidden{grid-template-columns:38px minmax(0,1fr)}.app.panel-hidden .top,.app.panel-hidden .toolbar,.app.panel-hidden .bottom{grid-column:1/3}html,body{overflow:hidden}.app{grid-template-columns:38px minmax(0,1fr);grid-template-rows:52px 40px minmax(0,1fr) 24px}.top{grid-column:1/3;padding:0 8px;gap:8px}.brand{min-width:0;gap:6px}.logo{width:30px;height:30px}.brandname{font-size:12px}.brandname span{font-size:7px;letter-spacing:1.3px}.symbol{padding:6px 8px;font-size:11px}.price{font-size:13px}.change,.feed{display:none}.topright{gap:5px}.topright .btn{padding:7px;font-size:9px}.toolbar{grid-column:1/3;padding:0 6px}.tool{padding:7px;font-size:10px}.lefttools{grid-column:1;grid-row:3}.workspace{grid-column:2;grid-row:3}.right{position:fixed;z-index:20;right:0;top:92px;bottom:24px;width:min(330px,88vw);transform:translateX(105%);transition:transform .22s ease;box-shadow:-15px 0 40px #0009}.right.open{transform:translateX(0)}.mobilemenu{display:grid}.charthead{gap:6px;padding:0 7px;height:39px}.charttitle{font-size:10px}.chartmeta{display:none}.tf{font-size:10px;padding:5px}.chartwatermark{font-size:13px;left:9px;bottom:10px}.bottom{grid-column:1/3;padding:0 7px;font-size:8px}.bottom .statuslong{display:none}}
-</style></head>
+:root{color-scheme:dark;--bg:#080d17;--panel:#0e1726;--line:#1c2a40;--muted:#8292aa;--text:#e8eef8;--gold:#e4bd72;--blue:#6d91ff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+body{min-height:100dvh}.shell{min-height:100dvh;display:flex;flex-direction:column}.top{height:68px;display:flex;align-items:center;gap:16px;padding:0 22px;border-bottom:1px solid var(--line);background:#0a111e}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.5px}.mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(145deg,#f0d18d,#98703b);display:grid;place-items:center;color:#111827;font-weight:900}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:3px}
+.symbol{margin-left:20px;padding-left:20px;border-left:1px solid var(--line);font-weight:750}.symbol span{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:4px}
+.right{margin-left:auto;display:flex;align-items:center;gap:10px}.pill{border:1px solid #29405e;background:#101d30;border-radius:30px;padding:8px 12px;color:#b9c9e2;font-size:11px}.pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e4bd72;margin-right:7px}
+main{width:100%;max-width:1800px;margin:0 auto;padding:18px 20px 12px;flex:1;display:flex;flex-direction:column;min-height:0}
+.heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:2px 0 14px}.heading h1{font-size:19px;margin:0;font-weight:750}.heading p{font-size:11px;color:var(--muted);margin:5px 0 0}.market{font-size:11px;color:#b9c7db;text-align:right}
+.chartbox{position:relative;flex:1;min-height:540px;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0b1422;box-shadow:0 16px 50px #0005}
+#tv_chart{position:absolute;inset:0}.foot{display:flex;justify-content:space-between;gap:12px;padding:12px 2px 3px;color:#71829b;font-size:10px;line-height:1.5}.foot strong{color:#aebdd2;font-weight:600}
+@media(max-width:700px){.top{height:58px;padding:0 12px;gap:9px}.brand{font-size:13px}.mark{width:32px;height:32px}.symbol{margin-left:5px;padding-left:12px;font-size:12px}.right .pill{font-size:9px;padding:7px 9px}.right .pill:last-child{display:none}main{padding:12px 8px 8px}.heading{margin:3px 4px 10px}.heading h1{font-size:16px}.heading p{font-size:10px}.market{font-size:9px}.chartbox{min-height:520px;border-radius:8px}.foot{padding:9px 4px;font-size:9px;display:block}.foot span{display:block;margin-bottom:4px}}
+</style>
+</head>
 <body>
-<div class="app">
+<div class="shell">
 <header class="top">
- <div class="brand">
-  <svg class="logo" viewBox="0 0 100 100" aria-label="DaffaFx logo"><path fill="#e9edf7" d="M7 14h32c15 0 26 4 35 12L60 39c-6-5-12-7-21-7H25v36L7 87V14zm84 0L44 87H18l16-18h13l26-39H48l13-16h30z"/><path fill="#e9edf7" d="M59 48h30L77 64H48l11-16z"/></svg>
-  <div class="brandname">DaffaFx<span>TRADING &amp; ANALYTICS</span></div>
- </div>
- <button class="symbol" id="symbolBtn">XAUUSD <small>▾</small></button>
- <div><div class="price" id="livePrice">—</div><div class="change" id="priceChange">WAITING FOR FEED</div></div>
- <div class="topright"><button class="paneltoggle" id="panelToggle">HIDE PANEL</button><div class="feed"><i class="dot" id="feedDot"></i><span id="feedLabel">FEED NOT CONNECTED</span></div><button class="btn" id="watchBtn">Watchlist</button><button class="btn primary mobilemenu" id="aiToggle">AI ANALYST</button></div>
+  <div class="brand"><div class="mark">D</div><div>DAFFAFX<small>MARKET TERMINAL</small></div></div>
+  <div class="symbol">XAUUSD <span>Gold / US Dollar</span></div>
+  <div class="right"><div class="pill"><i></i>DATA VIA TRADINGVIEW</div><div class="pill">ASIA/JAKARTA · WIB</div></div>
 </header>
-<nav class="toolbar">
- <div class="toolgroup"><button class="tool active" data-tf="1">1m</button><button class="tool" data-tf="5">5m</button><button class="tool" data-tf="15">15m</button><button class="tool" data-tf="30">30m</button><button class="tool" data-tf="60">1H</button><button class="tool" data-tf="240">4H</button><button class="tool" data-tf="1D">1D</button></div>
- <div class="toolgroup"><button class="tool active" id="candles">Candles</button><button class="tool" id="indicators">Indicators</button><button class="tool" id="indicatorMenu">More Indicators ▾</button></div>
- <div class="toolgroup"><button class="tool" data-draw="segment">↗ Trend</button><button class="tool" data-draw="ray">Ray</button><button class="tool" data-draw="horizontal">― Horizontal</button><button class="tool" data-draw="vertical">│ Vertical</button><button class="tool" data-draw="rectangle">▱ Zone</button><button class="tool" data-draw="parallel">Parallel</button><button class="tool" data-draw="fibonacci">Fib</button></div>
- <div class="toolgroup"><button class="tool" id="smc">SMC Mapping</button><button class="tool" id="fullscreen">⛶ Fullscreen</button></div>
-</nav>
-<aside class="lefttools">
- <button class="ico active" title="Crosshair">⌖</button><button class="ico" title="Cursor">↖</button><button class="ico" data-draw="segment" title="Trend line">／</button><button class="ico" data-draw="horizontal" title="Horizontal line">―</button><button class="ico" data-draw="rectangle" title="Rectangle zone">▱</button><button class="ico" data-draw="fibonacci" title="Fibonacci">ƒ</button><button class="ico" title="Text">T</button><button class="ico" title="Measure">⌁</button><button class="ico" id="clearDraw" title="Clear drawings">⌫</button>
-</aside>
-<main class="workspace" id="workspace">
- <div class="charthead"><span class="charttitle">GOLD / U.S. DOLLAR</span><span class="chartmeta">O <b id="ohlcO">—</b> H <b id="ohlcH">—</b> L <b id="ohlcL">—</b> C <b id="ohlcC">—</b></span><span class="pricebox">BID <b id="bidPrice">—</b> ASK <b id="askPrice">—</b> SPREAD <b id="spreadPrice">—</b> <span class="candleclock" id="candleCountdown">--:--</span></span></div>
- <div class="chartwrap"><div class="chartstatus"><span id="chartState">CONNECT A LIVE DATA SOURCE</span><span>·</span><span id="chartTime">--:--:-- UTC</span></div><div id="chart" class="chart"></div><div class="chartwatermark">DAFFAFX<small>LIVE CHART &amp; ANALYTICS</small></div></div>
+<main>
+  <div class="heading">
+    <div><h1>Gold Market Chart</h1><p>Grafik candlestick interaktif · pilih timeframe dan indikator dari toolbar chart</p></div>
+    <div class="market">INSTRUMEN<br><strong>OANDA:XAUUSD</strong></div>
+  </div>
+  <section class="chartbox"><div id="tv_chart"></div></section>
+  <div class="foot"><span><strong>Sumber harga:</strong> TradingView · OANDA:XAUUSD. Ketersediaan tick dan status real-time mengikuti hak akses serta kebijakan data penyedia.</span><span>DaffaFX · Chart terminal</span></div>
 </main>
-<aside class="right" id="rightPanel">
- <div class="tabs"><button class="tab active" data-tab="ai">AI ANALYST</button><button class="tab" data-tab="watch">WATCHLIST</button><button class="tab" data-tab="map">MAPPING</button></div>
- <div class="rightcontent" id="tab-ai">
-  <div class="aihero"><div class="aihead"><span class="aiicon">✦</span> DaffaFx AI <span class="aistatus">● READY</span></div><div class="aidesc">AI market analyst. Analisis akan menggunakan data chart live setelah feed terhubung.</div><button class="analyze" id="analyze">ANALYZE MARKET ↗</button></div>
-  <div class="sectiontitle">Market bias</div><div class="biasrow"><div class="bias"><small>BIAS</small><b id="bias">WAITING</b></div><div class="bias"><small>CONFIDENCE</small><b id="confidence">—</b></div></div>
-  <div class="sectiontitle">Key levels</div><div class="levels"><div class="level"><span>SUPPORT</span><b id="support">—</b></div><div class="level"><span>RESISTANCE</span><b id="resistance">—</b></div><div class="level"><span>ENTRY ZONE</span><b id="entry">—</b></div><div class="level"><span>INVALIDATION</span><b id="invalid">—</b></div></div>
-  <div class="chatbox"><div class="sectiontitle">Ask DaffaFx AI</div><div class="chatlog" id="chatlog">Hubungkan feed harga dan konfigurasi AI untuk memulai analisis kontekstual. Contoh: “Apa struktur market saat ini?”</div><div class="chatinput"><input id="question" placeholder="Tanya kondisi market..."><button class="send" id="send">➤</button></div></div>
- </div>
- <div class="rightcontent" id="tab-watch" hidden><div class="sectiontitle">Market watch</div><div class="watchrow"><span>XAUUSD<small>Gold / US Dollar</small></span><b id="watchGold">—</b></div><div class="watchrow"><span>DXY<small>US Dollar Index</small></span><b>—</b></div><div class="watchrow"><span>EURUSD<small>Euro / US Dollar</small></span><b>—</b></div><div class="watchrow"><span>BTCUSD<small>Bitcoin / US Dollar</small></span><b>—</b></div><p style="font-size:10px;color:var(--muted);line-height:1.6">Instrumen lain akan aktif setelah sumber data masing-masing dikonfigurasi.</p></div>
- <div class="rightcontent" id="tab-map" hidden><div class="sectiontitle">Smart mapping · DaffaFx</div><div class="mappingtools"><label class="maptool">Order Blocks <input type="checkbox" data-map="ob"></label><label class="maptool">Fair Value Gaps <input type="checkbox" data-map="fvg"></label><label class="maptool">Liquidity Sweep <input type="checkbox" data-map="liq"></label><label class="maptool">Equal High / Low <input type="checkbox" data-map="eq"></label><label class="maptool">BOS / CHoCH <input type="checkbox" data-map="structure"></label><label class="maptool">Support / Resistance <input type="checkbox" data-map="sr"></label><label class="maptool">Premium / Discount <input type="checkbox" data-map="pd"></label><label class="maptool">Previous Day H/L <input type="checkbox" data-map="pdh"></label><label class="maptool">Sessions <input type="checkbox" data-map="sessions"></label><label class="maptool">Volume Profile <input type="checkbox" data-map="vp"></label></div><p class="smallnote" id="mapNote">Kontrol mapping disiapkan. Perhitungan dan gambar otomatis akan aktif setelah feed candle historis terhubung; toggle belum mengklaim hasil analisis.</p></div>
-</aside>
-<footer class="bottom"><strong>LIVE CHART BY DAFFAFX</strong><span class="statuslong">INDEPENDENT CHARTING TERMINAL · MARKET DATA SUBJECT TO FEED PROVIDER</span><span class="notice" id="footerStatus">● DEMO / NO LIVE FEED</span></footer>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/klinecharts@9.8.12/dist/umd/klinecharts.min.js"></script>
+<script src="https://s3.tradingview.com/tv.js"></script>
 <script>
 (function(){
- const $=id=>document.getElementById(id);
- let chart=null, live=false, currentTF=1, socket=null, candles=[], drawingMode=null, feedBase='', liveCandle=null;
- const tfSeconds=()=>currentTF==='1D'?86400:Number(currentTF)*60;
- function updateCountdown(){const left=tfSeconds()-(Math.floor(Date.now()/1000)%tfSeconds());const m=String(Math.floor(left/60)).padStart(2,'0'),ss=String(left%60).padStart(2,'0');$('candleCountdown').textContent=m+':'+ss;}
- setInterval(updateCountdown,250);updateCountdown();
- function clock(){ $('chartTime').textContent=new Date().toISOString().slice(11,19)+' UTC'; }
- setInterval(clock,1000);clock();
- try{
-  if(window.klinecharts){chart=klinecharts.init('chart');chart.setStyles({grid:{horizontal:{color:'#172131'},vertical:{color:'#172131'}},candle:{bar:{upColor:'#20c997',downColor:'#ff647c',noChangeColor:'#9aa7bb',upBorderColor:'#20c997',downBorderColor:'#ff647c',upWickColor:'#20c997',downWickColor:'#ff647c'},priceMark:{last:{upColor:'#20c997',downColor:'#ff647c'}}},xAxis:{tickText:{color:'#75839a'}},yAxis:{tickText:{color:'#75839a'}}});chart.setPriceVolumePrecision(2,2);chart.createIndicator('VOL');chart.createIndicator('MA',false,{id:'candle_pane'});}
- }catch(e){$('chartState').textContent='CHART ENGINE ERROR · RELOAD';}
- function fmt(n){return Number(n).toFixed(2)}
- function deepValue(obj,keys){if(!obj||typeof obj!=='object')return undefined;for(const k of keys){if(obj[k]!==undefined&&obj[k]!==null)return obj[k]}for(const v of Object.values(obj)){if(v&&typeof v==='object'){const found=deepValue(v,keys);if(found!==undefined)return found}}return undefined}
- function handleTick(raw){const root=raw?.data??raw;const bid=Number(deepValue(root,['bid','bid_price','bidPrice']));const ask=Number(deepValue(root,['ask','ask_price','askPrice']));const price=Number.isFinite(bid)&&bid>0?bid:Number(deepValue(root,['price','last','close']));if(!Number.isFinite(price)||price<=0)return;const now=Date.now(),sec=tfSeconds()*1000,bucket=Math.floor(now/sec)*sec; $('livePrice').textContent=fmt(price);$('watchGold').textContent=fmt(price);if(Number.isFinite(bid)&&bid>0)$('bidPrice').textContent=fmt(bid);if(Number.isFinite(ask)&&ask>0)$('askPrice').textContent=fmt(ask);if(Number.isFinite(bid)&&Number.isFinite(ask))$('spreadPrice').textContent=fmt(ask-bid);$('chartState').textContent='EXNESS LIVE TICKS';$('priceChange').textContent='LIVE · EXNESS';setFeed(true);if(!chart)return;if(!liveCandle||liveCandle.timestamp!==bucket){liveCandle={timestamp:bucket,open:price,high:price,low:price,close:price,volume:0};}else{liveCandle.high=Math.max(liveCandle.high,price);liveCandle.low=Math.min(liveCandle.low,price);liveCandle.close=price;}try{chart.updateData({...liveCandle});}catch(e){}}
- async function connectSocket(){try{const c=await fetch('/api/feed-config',{cache:'no-store'});const cfg=await c.json();if(!c.ok||!cfg.ready)throw Error(cfg.error||'Feed URL belum diset');feedBase=cfg.base;const wsUrl=feedBase.replace(/^https:/,'wss:').replace(/^http:/,'ws:')+'/ws';if(socket&&socket.readyState<=1)return;socket=new WebSocket(wsUrl);socket.onopen=()=>{ $('chartState').textContent='CONNECTED · WAITING FOR EXNESS TICK';};socket.onmessage=e=>{try{const msg=JSON.parse(e.data);if(msg.type==='tick')handleTick(msg.data);else if(msg.type==='status'){if(msg.live)$('chartState').textContent='EXNESS STREAM CONNECTED';}else if(msg.type==='error')$('chartState').textContent='FEED ERROR · '+String(msg.message||'').slice(0,50);}catch(err){}};socket.onclose=()=>{setFeed(false);setTimeout(connectSocket,5000)};socket.onerror=()=>socket.close();}catch(e){$('chartState').textContent='CLOUD FEED SETUP · '+String(e.message).slice(0,55);setTimeout(connectSocket,10000)}}
- function setFeed(ok){live=ok;$('feedDot').style.background=ok?'#20c997':'#e3a94e';$('feedDot').style.boxShadow=ok?'0 0 10px #20c99766':'0 0 10px #e3a94e66';$('feedLabel').textContent=ok?'LIVE FEED CONNECTED':'FEED NOT CONNECTED';$('footerStatus').textContent=ok?'● LIVE DATA STREAM':'● DEMO / NO LIVE FEED';$('footerStatus').style.color=ok?'#20c997':'#d6aa5c';$('chartState').textContent=ok?'LIVE · STREAMING TICKS':'CONNECT A LIVE DATA SOURCE';}
- async function connect(){
-  try{
-   const r=await fetch('/api/market?symbol=XAUUSD&timeframe='+currentTF,{cache:'no-store'});
-   const d=await r.json();
-   if(!r.ok||!Array.isArray(d.candles))throw Error(d.error||'Data candle belum tersedia');
-   setFeed(true);
-   if(Array.isArray(d.candles)&&chart){candles=d.candles;chart.applyNewData(candles);liveCandle=candles.length?{...candles[candles.length-1]}:null}
-   if(d.price!==undefined){$('livePrice').textContent=fmt(d.price);$('watchGold').textContent=fmt(d.price)}
-   if(d.bid!==undefined)$('bidPrice').textContent=fmt(d.bid);if(d.ask!==undefined)$('askPrice').textContent=fmt(d.ask);if(d.bid!==undefined&&d.ask!==undefined)$('spreadPrice').textContent=fmt(d.ask-d.bid);
-   if(d.change!==undefined)$('priceChange').textContent=String(d.change);
-   if(d.ohlc){$('ohlcO').textContent=fmt(d.ohlc.open);$('ohlcH').textContent=fmt(d.ohlc.high);$('ohlcL').textContent=fmt(d.ohlc.low);$('ohlcC').textContent=fmt(d.ohlc.close)}
-  }catch(e){setFeed(false);$('chartState').textContent='NO LIVE FEED · '+(e.message||'CONNECT MT5 BRIDGE').slice(0,75)}
- }
- connect();setInterval(connect,30000);connectSocket();
- document.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tf]').forEach(x=>x.classList.remove('active'));b.classList.add('active');currentTF=b.dataset.tf;fetch('/api/market?symbol=XAUUSD&timeframe='+currentTF,{cache:'no-store'}).then(r=>r.json()).then(d=>{if(chart&&d.candles){candles=d.candles;chart.applyNewData(candles);liveCandle=candles.length?{...candles[candles.length-1]}:null}}).catch(()=>{})});
- document.querySelectorAll('[data-draw]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-draw]').forEach(x=>x.classList.remove('active'));b.classList.add('active');drawingMode=b.dataset.draw;if(chart){const map={segment:'segment',ray:'rayLine',horizontal:'horizontalStraightLine',vertical:'verticalStraightLine',rectangle:'rect',parallel:'parallelStraightLine',fibonacci:'fibonacci'};try{chart.createOverlay(map[drawingMode])}catch(e){}}});
- $('clearDraw').onclick=()=>{if(chart)chart.removeOverlay()};
- $('indicators').onclick=()=>{try{chart.createIndicator('RSI')}catch(e){}};
- $('indicatorMenu').onclick=()=>{const list=['MA','EMA','BOLL','MACD','RSI','KDJ','CCI','ATR','OBV','VOL','DMI','SAR'];const choice=prompt('Pilih indikator: '+list.join(', '));if(choice&&list.includes(choice.toUpperCase())){try{chart.createIndicator(choice.toUpperCase())}catch(e){alert('Indikator tidak tersedia pada engine chart ini.')}}};
- $('panelToggle').onclick=()=>{document.querySelector('.app').classList.toggle('panel-hidden');$('panelToggle').textContent=document.querySelector('.app').classList.contains('panel-hidden')?'SHOW PANEL':'HIDE PANEL';setTimeout(()=>chart&&chart.resize(),250)};
- document.querySelectorAll('[data-map]').forEach(x=>x.addEventListener('change',()=>{$('mapNote').textContent='Pilihan '+x.dataset.map.toUpperCase()+': '+(x.checked?'ON':'OFF')+'. Algoritma overlay otomatis akan dipasang setelah data candle historis tersedia.'}));
- $('smc').onclick=()=>{$('rightPanel').classList.add('open');document.querySelector('[data-tab="map"]').click()};
- $('fullscreen').onclick=()=>{if(!document.fullscreenElement)$('workspace').requestFullscreen?.();else document.exitFullscreen?.()};
- $('aiToggle').onclick=()=>$('rightPanel').classList.toggle('open');
- $('watchBtn').onclick=()=>{$('rightPanel').classList.add('open');document.querySelector('[data-tab="watch"]').click()};
- document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('active'));b.classList.add('active');['ai','watch','map'].forEach(t=>$('tab-'+t).hidden=t!==b.dataset.tab)});
- async function ask(q){if(!q)return;const log=$('chatlog');log.textContent+='
-
-You: '+q+'
-DaffaFx AI: Menganalisis...';try{const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,symbol:'XAUUSD',timeframe:currentTF,candles:candles.slice(-150)})});const d=await r.json();log.textContent+='
-'+(d.reply||d.error||'AI endpoint belum dikonfigurasi.');}catch(e){log.textContent+='
-AI belum terhubung. Konfigurasikan endpoint AI di backend.'}log.scrollTop=log.scrollHeight}
- $('analyze').onclick=()=>ask('Analisis lengkap XAUUSD berdasarkan candle terakhir: trend, market structure, momentum, support resistance, skenario bullish/bearish, invalidation. Jangan mengarang data.');$('send').onclick=()=>{ask($('question').value);$('question').value=''};$('question').addEventListener('keydown',e=>{if(e.key==='Enter'){$('send').click()}});
+  function mount(){
+    if(!window.TradingView){setTimeout(mount,300);return}
+    new TradingView.widget({
+      autosize:true,
+      symbol:"OANDA:XAUUSD",
+      interval:"5",
+      timezone:"Asia/Jakarta",
+      theme:"dark",
+      style:"1",
+      locale:"id",
+      enable_publishing:false,
+      allow_symbol_change:true,
+      hide_top_toolbar:false,
+      hide_legend:false,
+      save_image:false,
+      withdateranges:true,
+      details:true,
+      hotlist:false,
+      calendar:false,
+      studies:["Volume@tv-basicstudies","RSI@tv-basicstudies"],
+      support_host:"https://www.tradingview.com",
+      container_id:"tv_chart"
+    });
+  }
+  mount();
 })();
 </script>
-</body></html>
+</body>
+</html>
