@@ -65,7 +65,7 @@
   try{
    const r=await fetch('/api/market?symbol=XAUUSD&timeframe='+currentTF,{cache:'no-store'});
    const d=await r.json();
-   if(!r.ok||d.live!==true)throw Error(d.error||'Live feed belum tersedia');
+   if(!r.ok||!Array.isArray(d.candles))throw Error(d.error||'Data candle belum tersedia');
    setFeed(true);
    if(Array.isArray(d.candles)&&chart){candles=d.candles;chart.applyNewData(candles);liveCandle=candles.length?{...candles[candles.length-1]}:null}
    if(d.price!==undefined){$('livePrice').textContent=fmt(d.price);$('watchGold').textContent=fmt(d.price)}\n   if(d.bid!==undefined)$('bidPrice').textContent=fmt(d.bid);if(d.ask!==undefined)$('askPrice').textContent=fmt(d.ask);if(d.bid!==undefined&&d.ask!==undefined)$('spreadPrice').textContent=fmt(d.ask-d.bid);
