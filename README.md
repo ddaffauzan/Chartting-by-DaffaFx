@@ -27,6 +27,7 @@ Use Python installed in the same environment where MetaTrader5 package can conne
 
 ```powershell
 cd bridge
+Copy-Item mt5_bridge.py.txt mt5_bridge.py
 py -m pip install -r requirements.txt
 $env:MT5_BRIDGE_TOKEN="replace-with-a-long-random-secret"
 $env:MT5_SYMBOL="XAUUSD"
