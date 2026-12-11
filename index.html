@@ -62,12 +62,18 @@
  function fmt(n){return Number(n).toFixed(2)}
  function setFeed(ok){live=ok;$('feedDot').style.background=ok?'#20c997':'#e3a94e';$('feedDot').style.boxShadow=ok?'0 0 10px #20c99766':'0 0 10px #e3a94e66';$('feedLabel').textContent=ok?'LIVE FEED CONNECTED':'FEED NOT CONNECTED';$('footerStatus').textContent=ok?'● LIVE DATA STREAM':'● DEMO / NO LIVE FEED';$('footerStatus').style.color=ok?'#20c997':'#d6aa5c';$('chartState').textContent=ok?'LIVE · STREAMING TICKS':'CONNECT A LIVE DATA SOURCE';}
  async function connect(){
-  try{const r=await fetch('/api/market?symbol=XAUUSD',{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();if(Array.isArray(d.candles)&&chart){candles=d.candles;chart.applyNewData(candles);setFeed(d.live===true);if(d.price)$('livePrice').textContent=fmt(d.price);}}
-  catch(e){setFeed(false)}
-  try{const proto=location.protocol==='https:'?'wss:':'ws:';socket=new WebSocket(proto+'//'+location.host+'/ws/market?symbol=XAUUSD');socket.onopen=()=>setFeed(true);socket.onmessage=e=>{const d=JSON.parse(e.data);if(d.type==='candle'&&chart){if(d.confirmed)chart.updateData(d.candle);else chart.updateData(d.candle)}if(d.price){$('livePrice').textContent=fmt(d.price);$('watchGold').textContent=fmt(d.price)}if(d.ohlc){$('ohlcO').textContent=fmt(d.ohlc.open);$('ohlcH').textContent=fmt(d.ohlc.high);$('ohlcL').textContent=fmt(d.ohlc.low);$('ohlcC').textContent=fmt(d.ohlc.close)}};socket.onclose=()=>setFeed(false);socket.onerror=()=>setFeed(false)}
-  catch(e){setFeed(false)}
+  try{
+   const r=await fetch('/api/market?symbol=XAUUSD&timeframe='+currentTF,{cache:'no-store'});
+   const d=await r.json();
+   if(!r.ok||d.live!==true)throw Error(d.error||'Live feed belum tersedia');
+   setFeed(true);
+   if(Array.isArray(d.candles)&&chart){candles=d.candles;chart.applyNewData(candles)}
+   if(d.price!==undefined){$('livePrice').textContent=fmt(d.price);$('watchGold').textContent=fmt(d.price)}
+   if(d.change!==undefined)$('priceChange').textContent=String(d.change);
+   if(d.ohlc){$('ohlcO').textContent=fmt(d.ohlc.open);$('ohlcH').textContent=fmt(d.ohlc.high);$('ohlcL').textContent=fmt(d.ohlc.low);$('ohlcC').textContent=fmt(d.ohlc.close)}
+  }catch(e){setFeed(false);$('chartState').textContent='NO LIVE FEED · '+(e.message||'CONNECT MT5 BRIDGE').slice(0,75)}
  }
- connect();setInterval(()=>{if(!socket||socket.readyState===3)connect()},15000);
+ connect();setInterval(connect,1000);
  document.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tf]').forEach(x=>x.classList.remove('active'));b.classList.add('active');currentTF=b.dataset.tf;fetch('/api/market?symbol=XAUUSD&timeframe='+currentTF,{cache:'no-store'}).then(r=>r.json()).then(d=>{if(chart&&d.candles){candles=d.candles;chart.applyNewData(candles)}}).catch(()=>{})});
  document.querySelectorAll('[data-draw]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-draw]').forEach(x=>x.classList.remove('active'));b.classList.add('active');drawingMode=b.dataset.draw;if(chart){const map={segment:'segment',horizontal:'horizontalStraightLine',rectangle:'rect',fibonacci:'fibonacci'};try{chart.createOverlay(map[drawingMode])}catch(e){}}});
  $('clearDraw').onclick=()=>{if(chart)chart.removeOverlay()};
