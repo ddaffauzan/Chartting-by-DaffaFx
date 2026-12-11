@@ -155,7 +155,7 @@ const server = http.createServer(async (req, res) => {
         return { timestamp: Math.floor(new Date(c.time).getTime()), open: Number(p.open), high: Number(p.high), low: Number(p.low), close: Number(p.close), volume: Number(c.volume || 0) };
       }).filter(c => Number.isFinite(c.timestamp) && Number.isFinite(c.close));
       res.writeHead(200, { "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ live: candles.length > 0, provider: "Exness", symbol: INSTRUMENT, timeframe: tf, candles, tick: lastTick }));
+      return res.end(JSON.stringify({ live: false, historyAvailable: candles.length > 0, provider: "Exness", symbol: INSTRUMENT, timeframe: tf, candles, tick: lastTick }));
     } catch (err) {
       res.writeHead(502, { "Content-Type": "application/json" });
       return res.end(JSON.stringify({ live: false, provider: "Exness", error: err.message }));
