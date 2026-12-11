@@ -2,74 +2,73 @@
 <html lang="id">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DaffaFx Liquidity Radar — COMEX Gold</title>
-<meta name="description" content="COMEX Gold futures market depth monitor with explicit source and connection status.">
+<title>DaffaFX Liquidity Radar — Free COMEX GC</title>
+<meta name="description" content="Free delayed COMEX Gold futures quote and daily range monitor.">
 <style>
-:root{color-scheme:dark;--bg:#080d16;--panel:#101a29;--panel2:#0c1421;--line:#243249;--muted:#91a2b9;--text:#e9f0fa;--green:#22c58b;--red:#ff647c;--amber:#f2b84b;--blue:#69a9ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1a3150 0,transparent 45%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,Segoe UI,Arial}
-.wrap{max-width:1440px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.brand{font-weight:800;letter-spacing:.12em}.brand span{color:var(--blue)}.sub{color:var(--muted);font-size:12px}.pill{border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--amber);font-size:11px;font-weight:700;letter-spacing:.08em}.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}.card{background:linear-gradient(180deg,#111d2e,#0c1522);border:1px solid var(--line);border-radius:15px;padding:18px;min-width:0}.card h2{font-size:13px;letter-spacing:.09em;margin:0 0 14px;color:#cbd8e9}.hero{display:flex;align-items:center;justify-content:space-between;gap:12px}.hero strong{font-size:24px}.status{display:inline-flex;align-items:center;gap:7px;color:var(--amber);font-weight:700;font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:var(--amber);display:inline-block}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.metric{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px}.metric label{display:block;color:var(--muted);font-size:11px}.metric b{font-size:17px;display:block;margin-top:4px}.empty{padding:32px 16px;text-align:center;border:1px dashed #34465f;border-radius:12px;color:var(--muted);margin-top:10px}.empty b{display:block;color:var(--text);font-size:14px;margin-bottom:6px}.bookhead,.bookrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:9px 10px}.bookhead{color:var(--muted);font-size:11px;border-bottom:1px solid var(--line)}.bookrow{border-bottom:1px solid #1b2a3d;color:#72839a}.bookrow span:nth-child(2){text-align:center}.bookrow span:last-child{text-align:right}.reason{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.reason div{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px}.reason b{display:block;margin-bottom:5px}.reason p{margin:0;color:var(--muted);font-size:12px}.wide{grid-column:1/-1}.notice{border-left:3px solid var(--amber);padding:10px 13px;background:#241d10;color:#e7d4a7;border-radius:0 8px 8px 0;font-size:12px;margin-top:14px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}a.btn,button{border:1px solid #365071;background:#14243a;color:#dceaff;padding:9px 12px;border-radius:8px;text-decoration:none;font:inherit;font-size:12px;cursor:pointer}button:hover,a.btn:hover{border-color:var(--blue)}.source{color:var(--muted);font-size:11px;margin-top:12px}.foot{color:#73849b;font-size:11px;margin:20px 2px}.green{color:var(--green)}.red{color:var(--red)}
-@media(max-width:850px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.wrap{padding:14px}.metrics{grid-template-columns:1fr 1fr}.top{align-items:flex-start;flex-direction:column}.reason{grid-template-columns:1fr}}
-</style>
-</head>
+:root{color-scheme:dark;--bg:#070c14;--panel:#101a29;--panel2:#0b1421;--line:#24354b;--muted:#93a5bc;--text:#edf4ff;--green:#24d19a;--red:#ff6c82;--amber:#f4bd57;--blue:#72b4ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1a3555 0,transparent 48%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,Segoe UI,Arial}.wrap{max-width:1180px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.brand{font-weight:900;letter-spacing:.13em}.brand span{color:var(--blue)}.sub,.muted{color:var(--muted);font-size:12px}.pill{border:1px solid #765b2d;background:#2a2112;color:var(--amber);border-radius:999px;padding:7px 12px;font-size:11px;font-weight:800;letter-spacing:.06em}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.card{background:linear-gradient(180deg,#111e30,#0b1421);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}.wide{grid-column:1/-1}.card h2{font-size:12px;letter-spacing:.12em;color:#c9d8eb;margin:0 0 15px}.price{font-size:clamp(32px,6vw,52px);font-weight:850;letter-spacing:-.04em;margin:7px 0}.tag{font-size:11px;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.metric{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:12px;min-width:0}.metric label{display:block;color:var(--muted);font-size:11px}.metric b{display:block;font-size:17px;margin-top:5px;overflow-wrap:anywhere}.range{margin:25px 3px 10px}.rangebar{height:13px;background:linear-gradient(90deg,#ff6c82,#7b8798 50%,#24d19a);border-radius:20px;position:relative}.marker{position:absolute;top:-7px;width:3px;height:27px;background:white;box-shadow:0 0 0 3px #ffffff25;border-radius:4px;transform:translateX(-50%)}.rangevalues{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:10px}.note{border-left:3px solid var(--amber);padding:11px 13px;background:#241d11;color:#e8d6af;border-radius:0 9px 9px 0;font-size:12px;margin-top:14px}.status{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}.dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}.stack{display:grid;gap:10px}.item{padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:10px}.item b{display:block;margin-bottom:4px}.item p{margin:0;color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}button,a.btn{border:1px solid #385578;background:#142740;color:#e3efff;padding:9px 12px;border-radius:8px;text-decoration:none;font:inherit;font-size:12px;cursor:pointer}.source,.foot{color:#8193aa;font-size:11px;margin-top:12px}.error{color:var(--red)}.ok{color:var(--green)}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.wrap{padding:13px}.top{align-items:flex-start;flex-direction:column}.metrics{grid-template-columns:1fr 1fr}.price{font-size:38px}}
+</style></head>
 <body><main class="wrap">
-<header class="top"><div><div class="brand">DAFFA<span>FX</span> / LIQUIDITY RADAR</div><div class="sub">COMEX GOLD FUTURES • MARKET DEPTH MONITOR</div></div><div class="pill" id="connectionPill">FEED NOT CONNECTED</div></header>
+<header class="top"><div><div class="brand">DAFFA<span>FX</span> / LIQUIDITY RADAR</div><div class="sub">COMEX GOLD FUTURES • FREE DATA MODE</div></div><div class="pill" id="feedPill">MENYAMBUNGKAN…</div></header>
 <section class="grid">
- <article class="card">
-  <div class="hero"><div><div class="sub">INSTRUMEN</div><strong id="instrumentName">GC — Gold Futures</strong><div class="sub" id="contractInfo">COMEX • Standard Gold Contract</div></div><div class="status"><i class="dot" id="statusDot"></i><span id="statusText">MENUNGGU FEED RESMI</span></div></div>
-  <div class="metrics">
-   <div class="metric"><label>Best Bid</label><b id="bestBid">—</b></div><div class="metric"><label>Best Ask</label><b id="bestAsk">—</b></div><div class="metric"><label>Spread</label><b id="spread">—</b></div>
-  </div>
-  <div class="empty" id="bookEmpty"><b>Belum ada data order book</b>Website belum menerima feed market depth CME yang terautentikasi. Tidak ada angka antrean yang dibuat-buat.</div>
-  <div class="bookhead"><span>HARGA BID</span><span>KONTRAK BID</span><span>KONTRAK ASK</span></div>
-  <div id="bookRows"><div class="bookrow"><span>—</span><span>—</span><span>—</span></div></div>
-  <div class="source" id="sourceLine">Sumber: belum terhubung • Waktu data: —</div>
- </article>
- <article class="card">
-  <h2>LIQUIDITY INTERPRETATION</h2>
-  <div class="empty"><b>Analisis menunggu data</b>Liquidity wall, imbalance, dan perubahan antrean baru dihitung setelah data bid/ask CME diterima.</div>
-  <div class="reason" style="margin-top:12px">
-   <div><b class="green">BUY WALL</b><p>Penumpukan kontrak bid pada level harga tertentu.</p></div>
-   <div><b class="red">SELL WALL</b><p>Penumpukan kontrak ask pada level harga tertentu.</p></div>
-   <div><b>ABSORPTION</b><p>Volume transaksi agresif bertemu antrean pasif dan harga tertahan.</p></div>
-   <div><b>ORDER PULLING</b><p>Antrean berkurang atau dibatalkan; bukan otomatis spoofing.</p></div>
-  </div>
- </article>
- <article class="card wide">
-  <h2>SUMBER DATA & STATUS KONEKSI</h2>
-  <div class="metrics">
-   <div class="metric"><label>Provider</label><b id="provider">CME Group</b></div>
-   <div class="metric"><label>Jenis data</label><b id="dataType">Market depth / MBP</b></div>
-   <div class="metric"><label>Terakhir diterima</label><b id="lastUpdate">Belum ada</b></div>
-  </div>
-  <div class="notice">Penting: COMEX futures bukan seluruh pasar spot XAUUSD. Data antrean menunjukkan kontrak yang terlihat pada buku order bursa COMEX, bukan semua pending order global dan bukan jumlah lot Exness.</div>
-  <div class="actions"><a class="btn" href="https://www.cmegroup.com/market-data/market-data-api.html" target="_blank" rel="noopener">CME Market Data API</a><a class="btn" href="https://www.cmegroup.com/market-data/real-time-and-historical-data.html" target="_blank" rel="noopener">Data & Licensing</a><button id="refreshBtn" type="button">Periksa koneksi</button></div>
-  <div class="source" id="connectionDetail">Mode aman: tampilan hanya menerima data dari backend resmi. API key/token CME tidak boleh ditaruh di browser.</div>
- </article>
+<article class="card">
+ <div class="status"><i class="dot" id="dot"></i><span id="status">Mengambil quote COMEX…</span></div>
+ <div class="tag" style="margin-top:16px">GOLD FUTURES • GC / FRONT MOST-TRADED CONTRACT</div>
+ <div class="price" id="price">—</div>
+ <div class="muted" id="contract">Kontrak: menunggu data</div>
+ <div class="metrics">
+  <div class="metric"><label>Best Bid*</label><b id="bid">—</b></div>
+  <div class="metric"><label>Best Ask*</label><b id="ask">—</b></div>
+  <div class="metric"><label>Spread*</label><b id="spread">—</b></div>
+ </div>
+ <div class="range"><div class="rangebar"><i class="marker" id="marker" style="left:50%"></i></div><div class="rangevalues"><span>LOW <b id="low">—</b></span><span>HIGH <b id="high">—</b></span></div></div>
+ <div class="source" id="timestamp">Waktu pasar: —</div>
+</article>
+<article class="card">
+ <h2>MARKET CONTEXT</h2>
+ <div class="stack">
+  <div class="item"><b>Daily range</b><p>Menampilkan posisi harga saat ini di antara high dan low harian dari provider.</p></div>
+  <div class="item"><b>Contract month</b><p id="monthInfo">Menunggu simbol kontrak.</p></div>
+  <div class="item"><b>Feed status</b><p id="feedInfo">Menunggu respons provider.</p></div>
+ </div>
+ <div class="note">Mode gratis: data futures COMEX tertunda sekitar 15 menit. Refresh website tidak membuat data menjadi real-time.</div>
+</article>
+<article class="card wide">
+ <h2>LIQUIDITY ANALYSIS — HONEST MODE</h2>
+ <div class="metrics">
+  <div class="metric"><label>Resting bid/ask depth</label><b class="error">NOT AVAILABLE</b></div>
+  <div class="metric"><label>Individual orders (MBO)</label><b class="error">NOT AVAILABLE</b></div>
+  <div class="metric"><label>Trade aggressor / CVD</label><b class="error">NOT AVAILABLE</b></div>
+ </div>
+ <div class="note">Data gratis yang terhubung saat ini hanya quote harga, bid/ask (jika tersedia), serta high/low harian. Website tidak akan mengarang jumlah kontrak, buy wall, sell wall, pending order, footprint, atau CVD. Level high/low adalah referensi rentang harga, bukan bukti antrean likuiditas.</div>
+ <div class="actions"><button id="refresh" type="button">Refresh data</button><a class="btn" href="https://goldprice.dev/gold-futures-api" target="_blank" rel="noopener">Sumber API & ketentuan</a><a class="btn" href="https://github.com/ddaffauzan/Chartting-by-DaffaFx" target="_blank" rel="noopener">GitHub project</a></div>
+ <div class="source" id="source">Sumber: GoldPrice.dev • COMEX Gold Futures • free delayed tier</div>
+</article>
 </section>
-<footer class="foot">DAFFAFX • Tidak ada data simulasi • Jika feed tidak tersedia, panel tetap kosong dan status menjelaskan penyebabnya. Konversi kontrak futures ke lot broker spot memerlukan spesifikasi kontrak broker dan tidak menyamakan keduanya.</footer>
+<footer class="foot">DAFFAFX • Free data mode • Harga futures GC berbeda dari spot XAUUSD. Informasi ini bukan seluruh order book COMEX dan bukan seluruh pasar emas global. *Bid/ask hanya ditampilkan bila provider mengirimkannya.</footer>
 </main>
 <script>
-const $=id=>document.getElementById(id);
-async function refresh(){
- $('refreshBtn').disabled=true;
+const el=id=>document.getElementById(id);
+const fmt=v=>v==null||!Number.isFinite(Number(v))?'—':Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+async function load(){
+ el('refresh').disabled=true;el('status').textContent='Mengambil data…';
  try{
-  const r=await fetch('/api/liquidity',{cache:'no-store'});
-  const d=await r.json();
-  const connected=!!d.connected && Array.isArray(d.depth) && d.depth.length>0;
-  $('connectionPill').textContent=connected?'FEED CONNECTED':'FEED NOT CONNECTED';
-  $('statusText').textContent=connected?'DATA DITERIMA':'MENUNGGU FEED RESMI';
-  $('statusDot').style.background=connected?'#22c58b':'#f2b84b';
-  $('bookEmpty').style.display=connected?'none':'block';
-  $('bestBid').textContent=d.bestBid??'—';$('bestAsk').textContent=d.bestAsk??'—';$('spread').textContent=d.spread??'—';
-  $('lastUpdate').textContent=d.receivedAt?new Date(d.receivedAt).toLocaleString('id-ID'):'Belum ada';
-  $('sourceLine').textContent='Sumber: '+(d.source||'belum terhubung')+' • Waktu data: '+(d.marketTimestamp||'—');
-  $('connectionDetail').textContent=d.message||'Belum ada feed market depth yang terautentikasi.';
-  if(connected){
-   $('bookRows').innerHTML=d.depth.map(x=>'<div class="bookrow"><span>'+escapeHtml(x.price)+'</span><span class="green">'+escapeHtml(x.bidSize??'—')+'</span><span class="red">'+escapeHtml(x.askSize??'—')+'</span></div>').join('');
-  } else {$('bookRows').innerHTML='';}
- }catch(e){$('connectionDetail').textContent='Endpoint data belum dapat dihubungi. Tidak ada data order book yang ditampilkan.';}
- finally{$('refreshBtn').disabled=false;}
+  const r=await fetch('/api/gold',{cache:'no-store'});const d=await r.json();
+  if(!r.ok||!d.connected)throw new Error(d.error||'Provider belum mengirim data.');
+  el('feedPill').textContent='QUOTE TERHUBUNG • DELAY 15 MENIT';el('dot').style.background='#24d19a';el('status').textContent='QUOTE DITERIMA';el('status').className='ok';
+  el('price').textContent='$'+fmt(d.price);el('bid').textContent=fmt(d.bid);el('ask').textContent=fmt(d.ask);
+  el('spread').textContent=d.bid!=null&&d.ask!=null?fmt(d.ask-d.bid):'—';
+  el('low').textContent=fmt(d.dayLow);el('high').textContent=fmt(d.dayHigh);
+  el('contract').textContent='COMEX • '+(d.contractMonth||'Kontrak tidak disebutkan')+' • '+(d.currency||'USD')+'/troy oz';
+  el('monthInfo').textContent=(d.contractMonth||'—')+(d.mostTraded?' • kontrak paling aktif menurut provider':'');
+  el('feedInfo').textContent='Provider: '+d.source+' • delay sekitar '+d.delayMinutes+' menit.';
+  el('timestamp').textContent='Waktu pasar: '+(d.marketTimestamp?new Date(d.marketTimestamp).toLocaleString('id-ID'):'—')+' • Diterima server: '+new Date(d.receivedAt).toLocaleString('id-ID');
+  if(d.dayHigh!=null&&d.dayLow!=null&&d.dayHigh>d.dayLow){const p=Math.max(0,Math.min(100,(d.price-d.dayLow)/(d.dayHigh-d.dayLow)*100));el('marker').style.left=p+'%';}
+  else el('marker').style.display='none';
+ }catch(e){
+  el('feedPill').textContent='DATA BELUM TERSEDIA';el('dot').style.background='#f4bd57';el('status').textContent='GAGAL MENGAMBIL QUOTE';el('status').className='error';el('feedInfo').textContent=e.message;el('price').textContent='—';
+ }finally{el('refresh').disabled=false;}
 }
-function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-$('refreshBtn').addEventListener('click',refresh);refresh();setInterval(refresh,10000);
+el('refresh').addEventListener('click',load);load();setInterval(load,60000);
 </script></body></html>
