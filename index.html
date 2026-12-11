@@ -1,69 +1,103 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080d17">
-<title>DaffaFX — XAUUSD Live Chart</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b12"><title>DAFFAFX | Live Market Terminal</title>
 <style>
-:root{color-scheme:dark;--bg:#080d17;--panel:#0e1726;--line:#1c2a40;--muted:#8292aa;--text:#e8eef8;--gold:#e4bd72;--blue:#6d91ff}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-body{min-height:100dvh}.shell{min-height:100dvh;display:flex;flex-direction:column}.top{height:68px;display:flex;align-items:center;gap:16px;padding:0 22px;border-bottom:1px solid var(--line);background:#0a111e}
-.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.5px}.mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(145deg,#f0d18d,#98703b);display:grid;place-items:center;color:#111827;font-weight:900}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px;margin-top:3px}
-.symbol{margin-left:20px;padding-left:20px;border-left:1px solid var(--line);font-weight:750}.symbol span{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:4px}
-.right{margin-left:auto;display:flex;align-items:center;gap:10px}.pill{border:1px solid #29405e;background:#101d30;border-radius:30px;padding:8px 12px;color:#b9c9e2;font-size:11px}.pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e4bd72;margin-right:7px}
-main{width:100%;max-width:1800px;margin:0 auto;padding:18px 20px 12px;flex:1;display:flex;flex-direction:column;min-height:0}
-.heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:2px 0 14px}.heading h1{font-size:19px;margin:0;font-weight:750}.heading p{font-size:11px;color:var(--muted);margin:5px 0 0}.market{font-size:11px;color:#b9c7db;text-align:right}
-.chartbox{position:relative;flex:1;min-height:540px;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#0b1422;box-shadow:0 16px 50px #0005}
-#tv_chart{position:absolute;inset:0}.foot{display:flex;justify-content:space-between;gap:12px;padding:12px 2px 3px;color:#71829b;font-size:10px;line-height:1.5}.foot strong{color:#aebdd2;font-weight:600}
-@media(max-width:700px){.top{height:58px;padding:0 12px;gap:9px}.brand{font-size:13px}.mark{width:32px;height:32px}.symbol{margin-left:5px;padding-left:12px;font-size:12px}.right .pill{font-size:9px;padding:7px 9px}.right .pill:last-child{display:none}main{padding:12px 8px 8px}.heading{margin:3px 4px 10px}.heading h1{font-size:16px}.heading p{font-size:10px}.market{font-size:9px}.chartbox{min-height:520px;border-radius:8px}.foot{padding:9px 4px;font-size:9px;display:block}.foot span{display:block;margin-bottom:4px}}
+:root{color-scheme:dark;--bg:#070b12;--panel:#0d1420;--panel2:#111b2a;--line:#1e2b3d;--muted:#8292a8;--txt:#e8eef7;--gold:#d8b36a;--green:#20d68a;--red:#ff657a;--blue:#71a7ff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--txt);font:13px Inter,system-ui,Segoe UI,Arial,sans-serif}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:1px solid var(--gold)}
+.app{height:100dvh;min-height:620px;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% -30%,#17263b 0,transparent 55%),var(--bg)}
+.top{height:58px;flex:none;display:flex;align-items:center;gap:18px;padding:0 17px;border-bottom:1px solid var(--line);background:#090f19}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1px}.logo{height:34px;width:34px;display:grid;place-items:center;border-radius:9px;background:linear-gradient(145deg,#f1d99c,#9c7438);color:#10151c;font-size:20px;font-weight:1000}.brand small{display:block;color:#8392a8;font-size:8px;letter-spacing:2px;margin-top:2px}
+.instrument{border-left:1px solid var(--line);padding-left:17px;font-weight:800}.instrument small{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:3px}
+.quote{display:flex;align-items:center;gap:14px;margin-left:14px}.price{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}.sub{font-size:10px;color:var(--muted)}.up{color:var(--green)}.down{color:var(--red)}
+.topright{margin-left:auto;display:flex;align-items:center;gap:9px}.tag{border:1px solid var(--line);background:#101a29;padding:7px 10px;border-radius:7px;font-size:10px;color:#aebdd1}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#69788b;margin-right:6px}.dot.live{background:var(--green);box-shadow:0 0 10px #20d68a;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25;box-shadow:0 0 2px #20d68a}}
+.toolbar{height:42px;flex:none;display:flex;align-items:center;gap:5px;padding:0 12px;border-bottom:1px solid var(--line);background:#0b121d;overflow-x:auto}.toolbtn,.tf{border:1px solid transparent;background:transparent;color:#9aabc0;border-radius:5px;padding:6px 9px;font-size:11px;white-space:nowrap}.toolbtn:hover,.tf:hover,.toolbtn.active,.tf.active{background:#19263a;color:#f1d69b;border-color:#35445a}.sep{height:20px;border-left:1px solid var(--line);margin:0 5px}
+.workspace{flex:1;min-height:0;display:grid;grid-template-columns:48px minmax(0,1fr) 250px;gap:0}
+.lefttools{border-right:1px solid var(--line);background:#0a111b;display:flex;flex-direction:column;align-items:center;padding:8px 4px;gap:5px}.lefttools button{width:34px;height:34px;border:1px solid transparent;background:transparent;color:#91a2b8;border-radius:7px;font-size:15px}.lefttools button:hover,.lefttools button.active{background:#17263a;color:var(--gold);border-color:#34445a}
+.center{min-width:0;min-height:0;display:flex;flex-direction:column}.charthead{height:34px;flex:none;display:flex;align-items:center;gap:12px;padding:0 12px;border-bottom:1px solid #172438;color:#a7b6c9;font-size:10px}.charthead strong{color:#e9eef7}.chartwrap{position:relative;flex:1;min-height:260px;background:#080e18}#chart{position:absolute;inset:0}.chartwatermark{pointer-events:none;position:absolute;left:18px;top:18px;color:#52627a;font-size:12px;letter-spacing:2px;font-weight:900;opacity:.5}
+.bottomstatus{height:29px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-top:1px solid var(--line);background:#0a111b;color:#8192a9;font-size:10px}.livebrand{color:var(--green);font-weight:900;letter-spacing:.5px}.livebrand .blink{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;margin-right:6px;animation:pulse 1.2s infinite}
+.right{border-left:1px solid var(--line);background:#0a111b;overflow:auto;padding:11px}.paneltitle{font-size:10px;letter-spacing:1.4px;color:#8394aa;font-weight:800;margin:4px 0 10px}.card{border:1px solid var(--line);background:linear-gradient(145deg,#101a29,#0c1420);border-radius:8px;padding:10px;margin-bottom:9px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0}.muted{color:var(--muted)}.value{font-weight:750;font-variant-numeric:tabular-nums}.mini{font-size:10px}.divider{height:1px;background:var(--line);margin:9px 0}
+.indicatorlist{display:grid;grid-template-columns:1fr 1fr;gap:5px}.ind{border:1px solid #26364b;background:#111d2c;border-radius:5px;padding:7px 5px;text-align:left;color:#a9b8cb;font-size:10px}.ind.on{border-color:#8c7042;color:#f0d49a;background:#201d18}
+.notice{font-size:10px;line-height:1.5;color:#9aa9bc}.notice strong{color:#f0d49a}.disabled{opacity:.5}
+.ai-fab{position:fixed;right:270px;bottom:48px;width:54px;height:54px;border-radius:50%;border:1px solid #e6c47d;background:radial-gradient(circle at 30% 25%,#ffe5a5,#a77a35);color:#141820;font-size:21px;font-weight:1000;box-shadow:0 8px 30px #0009,0 0 22px #d8b36a44;z-index:20}.ai-panel{display:none;position:fixed;right:16px;bottom:112px;width:min(380px,calc(100vw - 32px));height:440px;max-height:65dvh;background:#0d1725;border:1px solid #43516a;border-radius:13px;box-shadow:0 18px 70px #000c;z-index:21;overflow:hidden;flex-direction:column}.ai-panel.open{display:flex}.aihead{padding:12px 14px;background:#152236;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.aihead strong{color:#f0d49a}.ai-log{flex:1;overflow:auto;padding:12px;font-size:12px;line-height:1.55;white-space:pre-wrap}.ai-msg{background:#142237;border:1px solid #263a55;padding:9px;border-radius:8px;margin-bottom:9px}.ai-input{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}.ai-input textarea{flex:1;resize:none;height:48px;background:#080f19;border:1px solid #2a3a50;border-radius:7px;color:var(--txt);padding:8px;font:12px inherit}.send{border:0;border-radius:7px;background:var(--gold);color:#151a20;font-weight:800;padding:0 12px}
+@media(max-width:900px){.workspace{grid-template-columns:40px minmax(0,1fr)}.right{display:none}.ai-fab{right:16px;bottom:48px}.top{gap:9px;padding:0 10px}.quote{gap:7px;margin-left:0}.price{font-size:16px}.topright .tag:last-child{display:none}}
+@media(max-width:560px){.app{min-height:560px}.brand{font-size:11px}.logo{width:29px;height:29px}.instrument{padding-left:9px;font-size:11px}.instrument small{font-size:9px}.quote .sub{display:none}.topright .tag{font-size:9px;padding:6px}.toolbar{padding:0 6px}.toolbtn,.tf{padding:6px 7px;font-size:10px}.workspace{grid-template-columns:36px minmax(0,1fr)}.lefttools button{width:30px;height:31px}.charthead{padding:0 7px}.bottomstatus{font-size:9px;padding:0 7px}.ai-fab{width:49px;height:49px;right:12px;bottom:43px}}
 </style>
 </head>
 <body>
-<div class="shell">
+<div class="app">
 <header class="top">
-  <div class="brand"><div class="mark">D</div><div>DAFFAFX<small>MARKET TERMINAL</small></div></div>
-  <div class="symbol">XAUUSD <span>Gold / US Dollar</span></div>
-  <div class="right"><div class="pill"><i></i>DATA VIA TRADINGVIEW</div><div class="pill">ASIA/JAKARTA · WIB</div></div>
+ <div class="brand"><div class="logo">D</div><div>DAFFAFX<small>INDEPENDENT MARKET TERMINAL</small></div></div>
+ <div class="instrument">XAUUSD <small>GOLD / US DOLLAR</small></div>
+ <div class="quote"><div id="lastPrice" class="price">—</div><div><div id="change" class="sub">Menunggu data…</div><div id="spread" class="sub">Spread: —</div></div></div>
+ <div class="topright"><div class="tag"><span id="liveDot" class="dot"></span><span id="feedState">CONNECTING</span></div><div class="tag">WIB · UTC+7</div></div>
 </header>
-<main>
-  <div class="heading">
-    <div><h1>Gold Market Chart</h1><p>Grafik candlestick interaktif · pilih timeframe dan indikator dari toolbar chart</p></div>
-    <div class="market">INSTRUMEN<br><strong>OANDA:XAUUSD</strong></div>
-  </div>
-  <section class="chartbox"><div id="tv_chart"></div></section>
-  <div class="foot"><span><strong>Sumber harga:</strong> TradingView · OANDA:XAUUSD. Ketersediaan tick dan status real-time mengikuti hak akses serta kebijakan data penyedia.</span><span>DaffaFX · Chart terminal</span></div>
-</main>
+<nav class="toolbar">
+ <button class="tf" data-tf="1m">1m</button><button class="tf active" data-tf="5m">5m</button><button class="tf" data-tf="15m">15m</button><button class="tf" data-tf="30m">30m</button><button class="tf" data-tf="1h">1H</button><button class="tf" data-tf="4h">4H</button><button class="tf" data-tf="1d">1D</button><span class="sep"></span>
+ <button class="toolbtn" id="resetView">Reset</button><button class="toolbtn" id="toggleVolume">Tick Volume</button><button class="toolbtn" id="toggleEMA">EMA 20</button><button class="toolbtn" id="toggleBB">Bollinger</button><button class="toolbtn" id="toggleRSI">RSI</button><button class="toolbtn" id="toggleMACD">MACD</button>
+</nav>
+<div class="workspace">
+ <aside class="lefttools">
+  <button title="Crosshair" class="active">＋</button><button title="Trend line" id="drawLine">／</button><button title="Horizontal level" id="drawH">─</button><button title="Vertical marker" id="drawV">│</button><button title="Measure" id="measure">↔</button><button title="Zoom in" id="zoomIn">＋</button><button title="Zoom out" id="zoomOut">－</button>
+ </aside>
+ <section class="center">
+  <div class="charthead"><strong>XAUUSD · <span id="tfLabel">5m</span></strong><span id="ohlc" class="muted">O — H — L — C —</span><span class="muted" style="margin-left:auto">SOURCE: BIQUOTE · SCORECM FEED</span></div>
+  <div class="chartwrap"><div id="chart"></div><div class="chartwatermark">DAFFAFX</div></div>
+  <div class="bottomstatus"><span class="livebrand"><span class="blink"></span>LIVE CHART BY DAFFAFX</span><span id="clock">--:--:-- WIB</span><span id="tickAge">Quote age: —</span></div>
+ </section>
+ <aside class="right">
+  <div class="paneltitle">MARKET SNAPSHOT</div>
+  <div class="card"><div class="row"><span class="muted mini">BID</span><span id="bid" class="value up">—</span></div><div class="row"><span class="muted mini">ASK</span><span id="ask" class="value down">—</span></div><div class="row"><span class="muted mini">SPREAD</span><span id="spr" class="value">—</span></div><div class="divider"></div><div class="row"><span class="muted mini">SOURCE TIME</span><span id="sourceTime" class="mini">—</span></div></div>
+  <div class="paneltitle">INDICATORS</div>
+  <div class="card"><div class="indicatorlist"><button class="ind" data-ind="sma20">SMA 20</button><button class="ind" data-ind="sma50">SMA 50</button><button class="ind" data-ind="ema20">EMA 20</button><button class="ind" data-ind="ema50">EMA 50</button><button class="ind" data-ind="ema200">EMA 200</button><button class="ind" data-ind="bb">Bollinger</button><button class="ind" data-ind="vwap">VWAP*</button><button class="ind" data-ind="atr">ATR*</button><button class="ind" data-ind="rsi">RSI*</button><button class="ind" data-ind="macd">MACD*</button></div><div class="notice" style="margin-top:8px">*Panel oscillator/volume akan dikembangkan bertahap. VWAP dari tick-volume adalah estimasi, bukan volume transaksi bursa.</div></div>
+  <div class="paneltitle">ORDER FLOW LAB</div>
+  <div class="card"><div class="row"><strong>DOM / MARKET DEPTH</strong><span class="mini down">NOT CONNECTED</span></div><div class="notice">DOM asli membutuhkan data antrean order dari bursa terpusat. Feed XAUUSD CFD ini tidak menyediakan full order book.</div><div class="divider"></div><div class="row"><strong>FOOTPRINT / DELTA</strong><span class="mini down">NOT AVAILABLE</span></div><div class="notice">Feed menyediakan bid/ask quote dan tick count, bukan transaksi terklasifikasi bid/ask. Kami tidak akan menampilkan delta palsu.</div><div class="divider"></div><div class="row"><strong>LIQUIDITY HEATMAP</strong><span class="mini down">WAITING DATA</span></div><div class="notice">Heatmap order resting memerlukan market depth. Nanti dapat ditambahkan dari feed COMEX MBO/Depth jika tersedia.</div></div>
+  <div class="paneltitle">FEED DIAGNOSTICS</div>
+  <div class="card"><div class="row"><span class="muted mini">Connection</span><span id="connStatus" class="value">—</span></div><div class="row"><span class="muted mini">Ticks received</span><span id="tickCount" class="value">0</span></div><div class="row"><span class="muted mini">Tick volume</span><span id="tickVol" class="value">—</span></div><div class="row"><span class="muted mini">Quote age</span><span id="ageSide" class="value">—</span></div></div>
+  <div class="notice">Harga indikatif XAUUSD dari sumber CFD pihak ketiga; dapat berbeda dari harga broker Exness. Data dan indikator bukan sinyal eksekusi.</div>
+ </aside>
 </div>
-<script src="https://s3.tradingview.com/tv.js"></script>
+</div>
+<button class="ai-fab" id="aiFab" title="Buka DaffaFX AI">✦</button>
+<section class="ai-panel" id="aiPanel"><div class="aihead"><strong>✦ DAFFAFX AI ANALYST</strong><button id="aiClose" class="toolbtn">✕</button></div><div class="ai-log" id="aiLog"><div class="ai-msg">Halo! Saya DaffaFX AI. Saya akan menganalisis candle XAUUSD yang sedang tampil. Tanyakan trend, struktur, momentum, support/resistance, atau skenario market.</div></div><div class="ai-input"><textarea id="aiQuestion" placeholder="Contoh: Analisis bias XAUUSD sekarang…"></textarea><button id="aiSend" class="send">KIRIM</button></div></section>
+<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
 <script>
-(function(){
-  function mount(){
-    if(!window.TradingView){setTimeout(mount,300);return}
-    new TradingView.widget({
-      autosize:true,
-      symbol:"OANDA:XAUUSD",
-      interval:"5",
-      timezone:"Asia/Jakarta",
-      theme:"dark",
-      style:"1",
-      locale:"id",
-      enable_publishing:false,
-      allow_symbol_change:true,
-      hide_top_toolbar:false,
-      hide_legend:false,
-      save_image:false,
-      withdateranges:true,
-      details:true,
-      hotlist:false,
-      calendar:false,
-      studies:["Volume@tv-basicstudies","RSI@tv-basicstudies"],
-      support_host:"https://www.tradingview.com",
-      container_id:"tv_chart"
-    });
-  }
-  mount();
+(()=> {
+ const API='https://biquote.io', symbol='XAUUSD';
+ const $=id=>document.getElementById(id);
+ let tf='5m', bars=[], ticks=0, lastTick=null, connection=null, volumeOn=true, emaOn=false, bbOn=false, lineSeries={}, drawingMode=null, drawStart=null;
+ const chart=LightweightCharts.createChart($('chart'),{layout:{background:{color:'#080e18'},textColor:'#9aaac0',fontFamily:'Inter,system-ui',fontSize:11},grid:{vertLines:{color:'#152235'},horzLines:{color:'#152235'}},rightPriceScale:{borderColor:'#26354a'},timeScale:{borderColor:'#26354a',timeVisible:true,secondsVisible:false},crosshair:{mode:LightweightCharts.CrosshairMode.Normal,vertLine:{color:'#6d8099',style:2},horzLine:{color:'#6d8099',style:2}},handleScroll:{mouseWheel:true,pressedMouseMove:true},handleScale:{mouseWheel:true,pinch:true}});
+ const candle=chart.addCandlestickSeries({upColor:'#20c98b',downColor:'#f05e76',borderUpColor:'#20c98b',borderDownColor:'#f05e76',wickUpColor:'#20c98b',wickDownColor:'#f05e76',priceLineVisible:true});
+ const volume=chart.addHistogramSeries({priceFormat:{type:'volume'},priceScaleId:'volume',color:'#29445b',lastValueVisible:false,priceLineVisible:false});chart.priceScale('volume').applyOptions({scaleMargins:{top:.82,bottom:0}});
+ function addLine(name,color){lineSeries[name]=chart.addLineSeries({color,lineWidth:1,priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false});}
+ addLine('ema20','#e8c16f');addLine('sma20','#71a7ff');addLine('sma50','#c18aff');addLine('ema50','#f28e55');addLine('ema200','#54c7d1');addLine('bbU','#7288ad');addLine('bbM','#7288ad');addLine('bbL','#7288ad');
+ new ResizeObserver(()=>chart.applyOptions({width:$('chart').clientWidth,height:$('chart').clientHeight})).observe($('chart'));
+ const seconds={ '1m':60,'5m':300,'15m':900,'30m':1800,'1h':3600,'4h':14400,'1d':86400 };
+ const apiTf={'1m':'1m','5m':'5m','15m':'15m','30m':'30m','1h':'1h','4h':'4h','1d':'1d'};
+ const unix=t=>Math.floor(new Date(t).getTime()/1000);
+ function setState(ok,msg){$('feedState').textContent=msg;$('liveDot').classList.toggle('live',ok);$('connStatus').textContent=ok?'CONNECTED':'RECONNECTING';}
+ function updatePrice(t){const mid=Number(t.mid??((Number(t.bid)+Number(t.ask))/2));if(!Number.isFinite(mid)||!mid)return;lastTick=t;ticks++;$('lastPrice').textContent=mid.toFixed(3);$('bid').textContent=Number(t.bid).toFixed(3);$('ask').textContent=Number(t.ask).toFixed(3);$('spread').textContent='Spread: '+Number(t.spread||0).toFixed(3);$('spr').textContent=Number(t.spread||0).toFixed(3);$('sourceTime').textContent=t.timestamp?new Date(t.timestamp).toLocaleTimeString('id-ID',{timeZone:'Asia/Jakarta'}):'—';$('tickCount').textContent=ticks.toLocaleString('id-ID');$('tickAge').textContent='Quote age: '+(t.quoteAgeSeconds??0)+'s';$('ageSide').textContent=(t.quoteAgeSeconds??0)+'s';$('tickVol').textContent=bars.length?String(bars[bars.length-1].tickVolume||0):'—';}
+ function calc(arr,period,kind){let out=[],prev=null,seed=[];for(let i=0;i<arr.length;i++){let v=arr[i].close;if(kind==='ema'){let a=2/(period+1);prev=prev==null?v:v*a+prev*(1-a);out.push({time:arr[i].time,value:prev});}else{seed.push(v);if(seed.length>period)seed.shift();if(seed.length===period)out.push({time:arr[i].time,value:seed.reduce((a,b)=>a+b,0)/period});}}return out;}
+ function indicators(){const data=bars;if(!data.length)return;lineSeries.ema20.setData(emaOn?calc(data,20,'ema'):[]);lineSeries.sma20.setData(calc(data,20,'sma'));lineSeries.sma50.setData(calc(data,50,'sma'));lineSeries.ema50.setData(calc(data,50,'ema'));lineSeries.ema200.setData(calc(data,200,'ema'));if(bbOn&&data.length>=20){let mid=calc(data,20,'sma'),u=[],l=[];for(let p of mid){let ix=data.findIndex(x=>x.time===p.time),slice=data.slice(Math.max(0,ix-19),ix+1).map(x=>x.close),sd=Math.sqrt(slice.reduce((s,x)=>s+(x-p.value)**2,0)/slice.length);u.push({time:p.time,value:p.value+2*sd});l.push({time:p.time,value:p.value-2*sd});}lineSeries.bbM.setData(mid);lineSeries.bbU.setData(u);lineSeries.bbL.setData(l);}else{lineSeries.bbM.setData([]);lineSeries.bbU.setData([]);lineSeries.bbL.setData([]);}}
+ function mapBars(input){return input.map(b=>({time:unix(b.openTime),open:+b.open,high:+b.high,low:+b.low,close:+b.close,tickVolume:+(b.tickVolume||0)})).filter(b=>Number.isFinite(b.time)&&Number.isFinite(b.close)).sort((a,b)=>a.time-b.time);}
+ async function loadBars(){try{const r=await fetch(API+'/'+symbol+'/ohlc?interval='+apiTf[tf]+'&limit=500',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();bars=mapBars(d.bars||[]);candle.setData(bars);volume.setData(bars.map(b=>({time:b.time,value:b.tickVolume||0,color:b.close>=b.open?'#1b765f':'#803b4b'})));indicators();if(bars.length)chart.timeScale().fitContent();$('tfLabel').textContent=tf;setState(true,'LIVE FEED');}catch(e){setState(false,'DATA ERROR');$('feedState').title=e.message;}}
+ function updateCandle(t){const price=Number(t.mid??((Number(t.bid)+Number(t.ask))/2));if(!price)return;const sec=seconds[tf],time=Math.floor(unix(t.timestamp||new Date())/sec)*sec;let last=bars[bars.length-1];if(!last||time>last.time){last={time,open:price,high:price,low:price,close:price,tickVolume:1};bars.push(last);if(bars.length>1500)bars.shift();}else if(time===last.time){last.high=Math.max(last.high,price);last.low=Math.min(last.low,price);last.close=price;last.tickVolume=(last.tickVolume||0)+1;}else{return;}candle.update({time:last.time,open:last.open,high:last.high,low:last.low,close:last.close});volume.update({time:last.time,value:last.tickVolume||0,color:last.close>=last.open?'#1b765f':'#803b4b'});$('ohlc').textContent='O '+last.open.toFixed(3)+'  H '+last.high.toFixed(3)+'  L '+last.low.toFixed(3)+'  C '+last.close.toFixed(3);$('tickVol').textContent=last.tickVolume;updatePrice(t);}
+ async function connect(){try{connection=new signalR.HubConnectionBuilder().withUrl(API+'/hubs/tick').withAutomaticReconnect().build();connection.on('ReceiveTick',t=>{if(t.symbol===symbol){updateCandle(t);}});connection.onreconnecting(()=>setState(false,'RECONNECTING'));connection.onreconnected(async()=>{await connection.invoke('Subscribe',[symbol]);await connection.invoke('SubscribeCandles',[symbol,apiTf[tf]]);setState(true,'LIVE FEED');});await connection.start();await connection.invoke('Subscribe',[symbol]);await connection.invoke('SubscribeCandles',[symbol,apiTf[tf]]);const initial=await connection.invoke('GetLatestTick',symbol);if(initial){const mid=Number(initial.mid??((initial.bid+initial.ask)/2));if(bars.length){const b=bars[bars.length-1];updateCandle(initial);}else updatePrice(initial);}setState(true,'LIVE FEED');}catch(e){setState(false,'FEED OFFLINE');setTimeout(connect,5000);}}
+ document.querySelectorAll('[data-tf]').forEach(b=>b.onclick=async()=>{tf=b.dataset.tf;document.querySelectorAll('[data-tf]').forEach(x=>x.classList.toggle('active',x===b));if(connection&&connection.state==='Connected'){try{await connection.invoke('UnsubscribeCandles',[symbol,apiTf[tf]]);await connection.invoke('SubscribeCandles',[symbol,apiTf[tf]]);}catch(e){}}await loadBars();});
+ $('resetView').onclick=()=>chart.timeScale().fitContent();$('toggleVolume').onclick=()=>{volumeOn=!volumeOn;volume.applyOptions({visible:volumeOn});$('toggleVolume').classList.toggle('active',volumeOn);};$('toggleEMA').onclick=()=>{emaOn=!emaOn;indicators();$('toggleEMA').classList.toggle('active',emaOn);};$('toggleBB').onclick=()=>{bbOn=!bbOn;indicators();$('toggleBB').classList.toggle('active',bbOn);};
+ document.querySelectorAll('[data-ind]').forEach(b=>b.onclick=()=>{b.classList.toggle('on');let k=b.dataset.ind;if(k==='ema20'){emaOn=b.classList.contains('on');lineSeries.ema20.applyOptions({visible:emaOn});}else if(k==='sma20')lineSeries.sma20.applyOptions({visible:b.classList.contains('on')});else if(k==='sma50')lineSeries.sma50.applyOptions({visible:b.classList.contains('on')});else if(k==='ema50')lineSeries.ema50.applyOptions({visible:b.classList.contains('on')});else if(k==='ema200')lineSeries.ema200.applyOptions({visible:b.classList.contains('on')});else if(k==='bb'){bbOn=b.classList.contains('on');indicators();}else if(['rsi','macd','atr','vwap'].includes(k)){$('aiLog').innerHTML+='<div class="ai-msg">Panel '+k.toUpperCase()+' masuk daftar modul indikator berikutnya. Versi ini belum menggambar panel tersebut.</div>'; $('aiPanel').classList.add('open');}});
+ $('zoomIn').onclick=()=>chart.timeScale().applyOptions({barSpacing:Math.min(30,(chart.options().timeScale?.barSpacing||6)+2)});$('zoomOut').onclick=()=>chart.timeScale().applyOptions({barSpacing:Math.max(2,(chart.options().timeScale?.barSpacing||6)-2)});
+ function drawing(mode){drawingMode=mode;document.querySelectorAll('.lefttools button').forEach(x=>x.classList.remove('active'));$(mode==='line'?'drawLine':mode==='h'?'drawH':'drawV').classList.add('active');}
+ $('drawLine').onclick=()=>drawing('line');$('drawH').onclick=()=>drawing('h');$('drawV').onclick=()=>drawing('v');$('chart').addEventListener('dblclick',()=>{drawingMode=null;document.querySelectorAll('.lefttools button').forEach(x=>x.classList.remove('active'));});
+ chart.subscribeClick(p=>{if(!drawingMode||!p.point||!p.time)return;let price=candle.coordinateToPrice(p.point.y);if(drawingMode==='h'&&price!=null)candle.createPriceLine({price,color:'#d8b36a',lineWidth:1,lineStyle:2,axisLabelVisible:true,title:'DAFFAFX'});else if(drawingMode==='v')chart.addLineSeries({color:'#d8b36a',lineWidth:1,lineStyle:2,priceLineVisible:false,lastValueVisible:false}).setData([{time:p.time,value:bars.at(-1)?.close||price},{time:p.time+1,value:bars.at(-1)?.close||price}]);drawingMode=null;});
+ $('aiFab').onclick=()=>$('aiPanel').classList.toggle('open');$('aiClose').onclick=()=>$('aiPanel').classList.remove('open');
+ async function askAI(){let q=$('aiQuestion').value.trim();if(!q)return;const log=$('aiLog');log.innerHTML+='<div class="ai-msg"><b>Kamu:</b> '+q.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))+'</div><div class="ai-msg" id="aiWait">DaffaFX AI sedang membaca candle…</div>';log.scrollTop=log.scrollHeight;$('aiQuestion').value='';try{const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,symbol,timeframe:tf,candles:bars.slice(-150).map(({time,open,high,low,close,tickVolume})=>({time,open,high,low,close,tickVolume}))})});const d=await r.json();$('aiWait').textContent=d.reply||d.error||'Tidak ada jawaban dari AI.';}catch(e){$('aiWait').textContent='AI belum dapat dihubungi. Pastikan GEMINI_API_KEY tersedia di Vercel. '+e.message;}log.scrollTop=log.scrollHeight;}
+ $('aiSend').onclick=askAI;$('aiQuestion').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();askAI();}});
+ function clock(){ $('clock').textContent=new Date().toLocaleTimeString('id-ID',{timeZone:'Asia/Jakarta'})+' WIB';if(lastTick){let age=Math.max(0,Math.floor((Date.now()-new Date(lastTick.timestamp).getTime())/1000));$('tickAge').textContent='Quote age: '+age+'s';$('ageSide').textContent=age+'s';if(age>10)setState(false,'STALE QUOTE');}}
+ setInterval(clock,1000);loadBars().then(connect);
 })();
 </script>
-</body>
-</html>
+</body></html>
